@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie Restaurant - Rajkot</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf5;
+    color: #333;
+}
+
+body.dark {
+    background: #222;
+    color: white;
+}
+
+header {
+    background: #222;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #ffb703;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ffb703;
+}
+
+.menu-btn {
+    display: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.theme-btn, .menu-btn {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 5px;
+}
+
+section {
+    padding: 60px 8%;
+}
+
+h2 {
+    color: #e85d04;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.hero {
+    min-height: 550px;
+    background: linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400")
+    center/cover;
+    display: flex;
+    align-items: center;
+}
+
+.hero-text {
+    color: white;
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff7b00;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.btn:hover {
+    background: #e85d04;
+}
+
+.page-title {
+    text-align: center;
+    background: #ff7b00;
+    color: white;
+    padding: 55px 20px;
+}
+
+.page-title h1 {
+    font-size: 42px;
+}
+
+.welcome {
+    text-align: center;
+}
+
+.welcome p, .about p {
+    max-width: 750px;
+    margin: 15px auto;
+    line-height: 1.7;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.features div, .food-card, .login-box {
+    background: white;
+    color: #333;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #ddd;
+}
+
+.features h3 {
+    color: #e85d04;
+    margin-bottom: 12px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    text-align: center;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+.food-img {
+    height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 85px;
+}
+
+.food-card h2 {
+    font-size: 25px;
+    margin: 10px;
+}
+
+.food-card h3 {
+    color: #e85d04;
+    margin: 12px;
+}
+
+.about {
+    text-align: center;
+}
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info p {
+    margin: 20px 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 420px;
+}
+
+.login-box h2 {
+    font-size: 27px;
+}
+
+.login-box label {
+    font-weight: bold;
+}
+
+.login-box .btn {
+    width: 100%;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-link a {
+    color: #e85d04;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    opacity: .8;
+}
+
+.slider {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.slider img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 80vh;
+}
+
+#lightbox button {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    padding: 10px;
+}
+
+.message {
+    margin-top: 10px;
+    color: #e85d04;
+    font-weight: bold;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer a {
+    color: #ffb703;
+    margin: 10px;
+    text-decoration: none;
+}
+
+body.dark .features div,
+body.dark .food-card,
+body.dark .login-box {
+    background: #333;
+    color: white;
+}
+
+body.dark .about,
+body.dark .welcome {
+    background: #292929;
+}
+
+@media(max-width: 850px) {
+    .menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #222;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: inline-block;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .features, .menu, .contact, .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .slider img {
+        height: 230px;
+    }
+
+    .login-box {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="#home" class="logo">🍴 Foodie</a>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="#login">Login</a>
+        <a href="#registration">Registration</a>
+    </nav>
+
+    <div>
+        <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Delicious Food<br>Made With Love</h1>
+        <p>Enjoy fresh, tasty and delicious food at Foodie Restaurant.</p>
+        <a href="#menu" class="btn">View Menu</a>
+    </div>
+</section>
+
+<section class="welcome">
+    <h2>Welcome to Foodie</h2>
+    <p>
+        We provide delicious food prepared with fresh ingredients.
+        Come and enjoy your favourite meals with us.
+    </p>
+</section>
+
+<section class="features">
+    <div>
+        <h3>🍕 Fresh Food</h3>
+        <p>Fresh and quality ingredients.</p>
+    </div>
+
+    <div>
+        <h3>🚚 Fast Service</h3>
+        <p>Quick and friendly service.</p>
+    </div>
+
+    <div>
+        <h3>⭐ Best Taste</h3>
+        <p>Delicious food for everyone.</p>
+    </div>
+</section>
+
+<!-- MENU -->
+<div class="page-title" id="menu">
+    <h1>Our Menu</h1>
+    <p>Choose your favourite food</p>
+</div>
+
+<section>
+    <input type="text" id="searchFood"
+    placeholder="Search food..." oninput="searchMenu()">
+</section>
+
+<section class="menu" id="foodList">
+
+    <div class="food-card">
+        <div class="food-img">🍕</div>
+        <h2>Pizza</h2>
+        <p>Cheesy and delicious pizza.</p>
+        <h3>₹199</h3>
+        <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+    <div class="food-card">
+        <div class="food-img">🍔</div>
+        <h2>Burger</h2>
+        <p>Fresh and tasty cheese burger.</p>
+        <h3>₹149</h3>
+        <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+    <div class="food-card">
+        <div class="food-img">🍝</div>
+        <h2>Pasta</h2>
+        <p>Hot and creamy Italian pasta.</p>
+        <h3>₹150</h3>
+        <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+    <div class="food-card">
+        <div class="food-img">🥪</div>
+        <h2>Sandwich</h2>
+        <p>Fresh vegetable cheese sandwich.</p>
+        <h3>₹99</h3>
+        <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+    <div class="food-card">
+        <div class="food-img">🍛</div>
+        <h2>Biryani</h2>
+        <p>Spicy and delicious Indian biryani.</p>
+        <h3>₹140</h3>
+        <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+    <div class="food-card">
+        <div class="food-img">🍰</div>
+        <h2>Cake</h2>
+        <p>Sweet and delicious chocolate cake.</p>
+        <h3>₹129</h3>
+        <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<div class="page-title" id="about">
+    <h1>About Foodie</h1>
+</div>
+
+<section class="about">
+    <h2>Welcome to Foodie Restaurant</h2>
+
+    <p>
+        Foodie is a friendly restaurant that provides delicious,
+        fresh and high-quality food at affordable prices.
+    </p>
+
+    <p>
+        Our goal is to provide great taste, excellent service and
+        a comfortable environment for our customers.
+    </p>
+
+    <div class="features">
+        <div>
+            <h3>🥗 Quality Ingredients</h3>
+            <p>We use fresh ingredients for our food.</p>
+        </div>
+
+        <div>
+            <h3>👨‍🍳 Experienced Chefs</h3>
+            <p>Our chefs prepare food with care and passion.</p>
+        </div>
+
+        <div>
+            <h3>❤️ Customer Satisfaction</h3>
+            <p>Customer satisfaction is our first priority.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<div class="page-title" id="gallery">
+    <h1>Food Gallery</h1>
+    <p>Our delicious food collection</p>
+</div>
+
+<section class="gallery">
+    <img onclick="openImage(this)" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+    <img onclick="openImage(this)" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+    <img onclick="openImage(this)" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600" alt="Sandwich">
+    <img onclick="openImage(this)" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Dessert">
+    <img onclick="openImage(this)" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600" alt="Salad">
+    <img onclick="openImage(this)" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Drink">
+</section>
+
+<!-- IMAGE SLIDER -->
+<section>
+    <h2>Food Image Slider</h2>
+
+    <div class="slider">
+        <img id="slideImage"
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900"
+        alt="Food slider">
+
+        <button class="btn" onclick="previousSlide()">❮ Previous</button>
+        <button class="btn" onclick="nextSlide()">Next ❯</button>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeImage()">
+    <button onclick="closeImage()">✕ Close</button>
+    <img id="largeImage" src="" alt="Food preview">
+</div>
+
+<!-- CONTACT -->
+<div class="page-title" id="contact">
+    <h1>Contact Us</h1>
+    <p>Order your favourite food</p>
+</div>
+
+<section class="contact">
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>📍 Rajkot, Gujarat</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ foodie@gmail.com</p>
+    </div>
+
+    <form onsubmit="return contactValidation()">
+        <input type="text" id="contactName"
+        placeholder="Your Name">
+
+        <input type="email" id="contactEmail"
+        placeholder="Your Email">
+
+        <input type="text" id="foodName"
+        placeholder="Food Name">
+
+        <textarea id="contactMessage"
+        placeholder="Your Message"></textarea>
+
+        <button type="submit" class="btn">Submit</button>
+        <p id="contactResult" class="message"></p>
+    </form>
+</section>
+
+<!-- LOGIN -->
+<div class="page-title" id="login">
+    <h1>Login</h1>
+    <p>Welcome back to Foodie Restaurant</p>
+</div>
+
+<section class="login-section">
+    <div class="login-box">
+        <h2>Login to Foodie</h2>
+
+        <form onsubmit="return loginValidation()">
+            <label>Email</label>
+            <input type="email" id="loginEmail"
+            placeholder="Enter your email">
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+            placeholder="Enter your password">
+
+            <button type="submit" class="btn">Login</button>
+            <p id="loginResult" class="message"></p>
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="#registration">Register Now</a>
+        </p>
+    </div>
+</section>
+
+<!-- REGISTRATION -->
+<div class="page-title" id="registration">
+    <h1>Registration</h1>
+    <p>Create your Foodie account</p>
+</div>
+
+<section class="login-section">
+    <div class="login-box">
+        <h2>Create Account</h2>
+
+        <form onsubmit="return registerValidation()">
+            <label>Full Name</label>
+            <input type="text" id="regName"
+            placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" id="regEmail"
+            placeholder="Enter your email">
+
+            <label>Phone Number</label>
+            <input type="tel" id="regPhone"
+            placeholder="Enter your phone number">
+
+            <label>Password</label>
+            <input type="password" id="regPassword"
+            placeholder="Create a password">
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+            placeholder="Confirm your password">
+
+            <button type="submit" class="btn">Register</button>
+            <p id="regResult" class="message"></p>
+        </form>
+
+        <p class="register-link">
+            Already have an account?
+            <a href="#login">Login Now</a>
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🍴 Foodie Restaurant</h2>
+    <p>Rajkot, Gujarat | All Rights Reserved</p>
+    <p>© 2026 Foodie Restaurant</p>
+
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</footer>
+
+<script>
+
+// 1. NAVIGATION MENU
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("open");
+}
+
+// Close mobile menu after selecting a link
+document.querySelectorAll("#navbar a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        document.getElementById("navbar").classList.remove("open");
+    });
+});
+
+// 2. DARK MODE
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+// 3. SEARCH FUNCTION
+function searchMenu() {
+    let input = document.getElementById("searchFood")
+        .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".food-card");
+
+    cards.forEach(function(card) {
+        let food = card.innerText.toLowerCase();
+
+        card.style.display =
+            food.includes(input) ? "block" : "none";
+    });
+}
+
+// 4. IMAGE SLIDER
+let images = [
+    "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900",
+    "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900",
+    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=900"
+];
+
+let currentSlide = 0;
+
+function showSlide() {
+    document.getElementById("slideImage").src =
+        images[currentSlide];
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % images.length;
+    showSlide();
+}
+
+function previousSlide() {
+    currentSlide =
+        (currentSlide - 1 + images.length) % images.length;
+    showSlide();
+}
+
+// 5. GALLERY PREVIEW
+function openImage(image) {
+    document.getElementById("largeImage").src = image.src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+// EMAIL VALIDATION
+function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// CONTACT FORM VALIDATION
+function contactValidation() {
+    let name = document.getElementById("contactName").value.trim();
+    let email = document.getElementById("contactEmail").value.trim();
+    let food = document.getElementById("foodName").value.trim();
+    let message = document.getElementById("contactMessage").value.trim();
+
+    let result = document.getElementById("contactResult");
+
+    if (!name || !email || !food || !message) {
+        result.innerText = "Please fill all fields.";
+        return false;
+    }
+
+    if (!validEmail(email)) {
+        result.innerText = "Enter a valid email.";
+        return false;
+    }
+
+    result.innerText = "Contact form validated successfully!";
+    return false;
+}
+
+// LOGIN FORM VALIDATION
+function loginValidation() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value;
+    let result = document.getElementById("loginResult");
+
+    if (!email || !password) {
+        result.innerText = "Please fill all fields.";
+        return false;
+    }
+
+    if (!validEmail(email)) {
+        result.innerText = "Enter a valid email.";
+        return false;
+    }
+
+    result.innerText = "Login form validated successfully!";
+    return false;
+}
+
+// REGISTRATION FORM VALIDATION
+function registerValidation() {
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim();
+    let phone = document.getElementById("regPhone").value.trim();
+    let password = document.getElementById("regPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+    let result = document.getElementById("regResult");
+
+    if (!name || !email || !phone || !password || !confirm) {
+        result.innerText = "Please fill all fields.";
+        return false;
+    }
+
+    if (!validEmail(email)) {
+        result.innerText = "Enter a valid email.";
+        return false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        result.innerText = "Enter a valid 10 digit phone number.";
+        return false;
+    }
+
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(password)) {
+        result.innerText =
+            "Password must have 8 characters, uppercase, lowercase, number and special character.";
+        return false;
+    }
+
+    if (password !== confirm) {
+        result.innerText = "Passwords do not match.";
+        return false;
+    }
+
+    result.innerText = "Registration validated successfully!";
+    return false;
+}
+
+</script>
+
+</body>
+</html>
