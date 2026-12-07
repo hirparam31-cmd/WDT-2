@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie Hub - Food Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #333;
+    line-height: 1.6;
+}
+
+body.dark {
+    background: #222;
+    color: white;
+}
+
+header {
+    background: #ed6a32;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffe0c9;
+}
+
+.menu-btn, .theme-btn {
+    border: none;
+    padding: 9px 13px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+section {
+    padding: 55px 7%;
+}
+
+h2 {
+    text-align: center;
+    color: #ed6a32;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(#0008, #0008),
+    url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1400")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ed6a32;
+    color: white;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #c94d1c;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    color: #333;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.card-content {
+    padding: 16px;
+}
+
+.card h3 {
+    color: #ed6a32;
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #ed6a32;
+    font-weight: bold;
+}
+
+.about {
+    background: #fff0e5;
+}
+
+body.dark .about,
+body.dark .card,
+body.dark .form-box {
+    background: #333;
+    color: white;
+}
+
+.about p {
+    max-width: 850px;
+    margin: 10px auto;
+    text-align: center;
+}
+
+.slider {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.slider img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.slider button {
+    margin: 10px;
+}
+
+.gallery img {
+    height: 220px;
+}
+
+.form-box {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    color: #333;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-box label {
+    font-weight: bold;
+}
+
+.form-box button {
+    width: 100%;
+}
+
+.message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+footer {
+    background: #29221e;
+    color: white;
+    padding: 30px 7%;
+    text-align: center;
+}
+
+footer a {
+    color: #ffab82;
+    margin: 8px;
+    text-decoration: none;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+#lightbox button {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    padding: 10px 15px;
+    font-size: 20px;
+}
+
+@media(max-width: 800px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #ed6a32;
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: inline-block;
+    }
+}
+
+@media(max-width: 550px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .slider img {
+        height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER AND NAVIGATION -->
+<header>
+    <div class="logo">🍴 Foodie Hub</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#divisions">Divisions</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="#login">Login</a>
+        <a href="#register">Registration</a>
+    </nav>
+
+    <div>
+        <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Delicious Food, Happy Moments!</h1>
+        <p>
+            Welcome to Foodie Hub. Enjoy delicious burgers,
+            pizza, sandwiches, desserts and much more.
+        </p>
+        <a href="#divisions" class="btn">Explore Menu</a>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<section>
+    <h2>Search Food</h2>
+    <div class="form-box">
+        <input type="text" id="searchInput"
+        placeholder="Search food or category...">
+        <button class="btn" onclick="searchFood()">Search</button>
+        <p id="searchMessage" class="message"></p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About Foodie Hub</h2>
+    <p>
+        Foodie Hub is a food website created for people who
+        love delicious and fresh food. We provide information
+        about different food categories, popular dishes and
+        special offers.
+    </p>
+    <p>
+        Our mission is to make every food experience enjoyable.
+        We believe that good food brings people together.
+    </p>
+</section>
+
+<!-- DIVISIONS -->
+<section id="divisions">
+    <h2>Our Food Divisions</h2>
+
+    <div class="grid">
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+            <div class="card-content">
+                <h3>Fast Food</h3>
+                <p>Burgers, fries and sandwiches.</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600" alt="Indian food">
+            <div class="card-content">
+                <h3>Indian Food</h3>
+                <p>Traditional Indian dishes and thalis.</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600" alt="Chinese food">
+            <div class="card-content">
+                <h3>Chinese Food</h3>
+                <p>Noodles, manchurian and fried rice.</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600" alt="Pizza">
+            <div class="card-content">
+                <h3>Italian Food</h3>
+                <p>Pizza, pasta and Italian specials.</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Dessert">
+            <div class="card-content">
+                <h3>Desserts</h3>
+                <p>Cakes, ice cream and sweets.</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Beverages">
+            <div class="card-content">
+                <h3>Beverages</h3>
+                <p>Juices, shakes and cold drinks.</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600" alt="Street food">
+            <div class="card-content">
+                <h3>Street Food</h3>
+                <p>Pani puri, pav bhaji and snacks.</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Healthy food">
+            <div class="card-content">
+                <h3>Healthy Food</h3>
+                <p>Fresh salads and healthy meals.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- POPULAR MENU -->
+<section class="about">
+    <h2>Our Popular Menu</h2>
+
+    <div class="grid">
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Cheese burger">
+            <div class="card-content">
+                <h3>Cheese Burger</h3>
+                <p>Delicious burger with cheese.</p>
+                <p class="price">₹149</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+            <div class="card-content">
+                <h3>Cheese Pizza</h3>
+                <p>Freshly baked cheesy pizza.</p>
+                <p class="price">₹199</p>
+            </div>
+        </div>
+
+        <div class="card searchable">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600" alt="Sandwich">
+            <div class="card-content">
+                <h3>Sandwich</h3>
+                <p>Fresh vegetable sandwich.</p>
+                <p class="price">₹99</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IMAGE SLIDER -->
+<section>
+    <h2>Food Image Slider</h2>
+
+    <div class="slider">
+        <img id="slideImage"
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000"
+        alt="Food slider">
+
+        <br>
+        <button class="btn" onclick="previousSlide()">❮ Previous</button>
+        <button class="btn" onclick="nextSlide()">Next ❯</button>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="about">
+    <h2>Our Food Gallery</h2>
+
+    <div class="grid gallery">
+        <div class="card">
+            <img onclick="openImage(this)"
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+            alt="Burger">
+        </div>
+
+        <div class="card">
+            <img onclick="openImage(this)"
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+            alt="Pizza">
+        </div>
+
+        <div class="card">
+            <img onclick="openImage(this)"
+            src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600"
+            alt="Sandwich">
+        </div>
+
+        <div class="card">
+            <img onclick="openImage(this)"
+            src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"
+            alt="Ice cream">
+        </div>
+
+        <div class="card">
+            <img onclick="openImage(this)"
+            src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600"
+            alt="Salad">
+        </div>
+
+        <div class="card">
+            <img onclick="openImage(this)"
+            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600"
+            alt="Drink">
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeImage()">
+    <button onclick="closeImage()">✕</button>
+    <img id="largeImage" src="" alt="Large food preview">
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="form-box">
+        <form onsubmit="return contactValidation()">
+            <label>Name</label>
+            <input type="text" id="contactName"
+            placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" id="contactEmail"
+            placeholder="Enter your email">
+
+            <label>Mobile Number</label>
+            <input type="text" id="contactMobile"
+            placeholder="Enter 10 digit mobile number">
+
+            <label>Message</label>
+            <textarea id="contactMessage"
+            placeholder="Enter your message"></textarea>
+
+            <button class="btn" type="submit">Send Message</button>
+            <p id="contactResult" class="message"></p>
+        </form>
+
+        <p>Address: Rajkot, Gujarat, India</p>
+        <p>Email: hello@foodiehub.example</p>
+        <p>Phone: +91 281 234 5678</p>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="about">
+    <h2>Login Page</h2>
+
+    <div class="form-box">
+        <form onsubmit="return loginValidation()">
+            <label>Email</label>
+            <input type="email" id="loginEmail"
+            placeholder="Enter email">
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+            placeholder="Enter password">
+
+            <button class="btn" type="submit">Login</button>
+            <p id="loginResult" class="message"></p>
+        </form>
+    </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register">
+    <h2>Registration Form</h2>
+
+    <div class="form-box">
+        <form onsubmit="return registerValidation()">
+            <label>Full Name</label>
+            <input type="text" id="registerName"
+            placeholder="Enter full name">
+
+            <label>Email</label>
+            <input type="email" id="registerEmail"
+            placeholder="Enter email">
+
+            <label>Mobile Number</label>
+            <input type="text" id="registerMobile"
+            placeholder="Enter mobile number">
+
+            <label>Password</label>
+            <input type="password" id="registerPassword"
+            placeholder="Create password">
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+            placeholder="Confirm password">
+
+            <button class="btn" type="submit">Register</button>
+            <p id="registerResult" class="message"></p>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🍴 Foodie Hub</h2>
+    <p>Delicious Food, Happy Moments!</p>
+    <p>Rajkot, Gujarat, India</p>
+    <p>© 2026 Foodie Hub. All Rights Reserved.</p>
+
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("open");
+}
+
+// DARK MODE
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+// SEARCH FUNCTION
+function searchFood() {
+    let input = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let cards = document.querySelectorAll(".searchable");
+    let found = false;
+
+    if (input === "") {
+        document.getElementById("searchMessage").innerText =
+            "Please enter a search term.";
+        return;
+    }
+
+    cards.forEach(function(card) {
+        if (card.innerText.toLowerCase().includes(input)) {
+            card.style.display = "block";
+            found = true;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("searchMessage").innerText =
+        found ? "Matching food found." : "No food found.";
+}
+
+// IMAGE SLIDER
+let images = [
+    "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000",
+    "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000",
+    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1000"
+];
+
+let currentSlide = 0;
+
+function showSlide() {
+    document.getElementById("slideImage").src =
+        images[currentSlide];
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % images.length;
+    showSlide();
+}
+
+function previousSlide() {
+    currentSlide =
+        (currentSlide - 1 + images.length) % images.length;
+    showSlide();
+}
+
+// GALLERY PREVIEW
+function openImage(image) {
+    document.getElementById("largeImage").src = image.src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+// CONTACT FORM VALIDATION
+function contactValidation() {
+    let name = document.getElementById("contactName").value.trim();
+    let email = document.getElementById("contactEmail").value.trim();
+    let mobile = document.getElementById("contactMobile").value.trim();
+    let message = document.getElementById("contactMessage").value.trim();
+
+    if (name === "" || email === "" || mobile === "" || message === "") {
+        document.getElementById("contactResult").innerText =
+            "Please fill all fields.";
+        return false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("contactResult").innerText =
+            "Enter a valid email.";
+        return false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+        document.getElementById("contactResult").innerText =
+            "Enter a valid 10 digit mobile number.";
+        return false;
+    }
+
+    document.getElementById("contactResult").innerText =
+        "Contact form validated successfully! (Demo only)";
+    return false;
+}
+
+// LOGIN FORM VALIDATION
+function loginValidation() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value;
+
+    if (email === "" || password === "") {
+        document.getElementById("loginResult").innerText =
+            "Please enter email and password.";
+        return false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("loginResult").innerText =
+            "Enter a valid email.";
+        return false;
+    }
+
+    document.getElementById("loginResult").innerText =
+        "Login details validated! (Demo only)";
+    return false;
+}
+
+// REGISTRATION FORM VALIDATION
+function registerValidation() {
+    let name = document.getElementById("registerName").value.trim();
+    let email = document.getElementById("registerEmail").value.trim();
+    let mobile = document.getElementById("registerMobile").value.trim();
+    let password = document.getElementById("registerPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (!name || !email || !mobile || !password || !confirm) {
+        document.getElementById("registerResult").innerText =
+            "Please fill all fields.";
+        return false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("registerResult").innerText =
+            "Enter a valid email.";
+        return false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+        document.getElementById("registerResult").innerText =
+            "Enter a valid 10 digit mobile number.";
+        return false;
+    }
+
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(password)) {
+        document.getElementById("registerResult").innerText =
+            "Password needs 8+ characters, uppercase, lowercase, number and special character.";
+        return false;
+    }
+
+    if (password !== confirm) {
+        document.getElementById("registerResult").innerText =
+            "Passwords do not match.";
+        return false;
+    }
+
+    document.getElementById("registerResult").innerText =
+        "Registration validated successfully! (Demo only)";
+    return false;
+}
+</script>
+
+</body>
+</html>
